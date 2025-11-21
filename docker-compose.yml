@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Service 1: Your Node.js Backend
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo  # Wait for database to start first
+    networks:
+      - ace-network
+
+  # Service 2: The Database (MongoDB)
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db  # This line ensures data persists even if you restart!
+    networks:
+      - ace-network
+
+# Create a shared network for them to talk
+networks:
+  ace-network:
+    driver: bridge
+
+# Create a volume on your hard drive to store data
+volumes:
+  mongo-data:
